@@ -1,0 +1,162 @@
+﻿@model IEnumerable<BloodBank.Models.UserPost>;
+@{
+     Layout = "_Layout";
+     ViewData["Title"] = ViewBag.button;
+      var isLogin=ViewBag.button;
+       var blood = ViewBag.availableBloodsCategory as IEnumerable<BloodBank.Models.Blood>;
+}
+        <div id="blog" class="blog-container contaienr-fluid">
+            <div class="container">
+<div class="row news-row">
+                    @foreach (var item in Model)
+                   {
+                       
+                  
+                  <div class="col-md-6">
+                        <div class="news-card">
+                            <div class="image">
+                                <img src="~/assets/images/blog/blog_01.jpg" alt="">
+                            </div>
+                            <div class="detail">
+                                <h3>Request New Blood Unit </h3>
+                                <p>@item.Posts.Note</p>
+                                <p class="footp">
+                                   We Need @item.Posts.RequiredQuantity Unit of <span>/ @item.Blood.Name  (@item.Blood.Sign )
+
+                                       <br>
+                                       For @item.User.Name
+                                   </span>
+                                 
+                                </p>
+                            </div>
+                            @if(isLogin == "Index"){
+                         <div class=" vbh">
+                             <div class="form-group">
+				                                <button type="button" data-toggle="modal" data-target="#staticBackdrop"  class="btn btn-primary py-3 bounceInUp" style="width:100%;">
+                                                     Donate Now    
+                                                </button>
+				             </div>
+                           
+                            
+                        </div>
+                        }else{
+                            <div class=" vbh">
+                             <div class="form-group">
+				                  <button type="button" data-toggle="modal" data-target="#@item.Posts.BloodId"  class="btn btn-primary py-3 bounceInUp" style="width:100%;">
+                                                     Donate Now    
+                                  </button>
+				             </div>
+                           
+                            
+                        </div>
+                        } 
+                        </div>
+                    </div>
+                     }
+               </div> </div>  </div>
+
+
+
+                                       @foreach (var item in blood)
+               {
+  <div class="modal fade" id="@item.BloodId" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog"> 
+        <div class="modal-content"> 
+            <div class="modal-body"> 
+                <div class="text-right"> 
+                    <svg xmlns="http://www.w3.org/2000/svg" data-dismiss="modal" width="16" height="16" fill="currentColor" class="bi bi-x-circle-fill" viewBox="0 0 16 16">
+                       <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293 5.354 4.646z"/>
+                    </svg>
+                </div>
+            <div class="tabs mt-3">
+                <ul class="nav nav-tabs" id="myTab" role="tablist"> 
+                </ul> 
+                <div class="tab-content" id="myTabContent"> 
+                    <div class="tab-pane fade show active" id="visa" role="tabpanel" aria-labelledby="visa-tab">
+                        <div class="mt-4 mx-4"> 
+                           <div class="text-center"> 
+                                <h5>Send Donation Request</h5> 
+                           </div> 
+                
+                   <div class="col-lg-12 col-md-12 footer-form">
+                           <div class="form-card">
+                               
+                        <form asp-action="CreatePost" method="post">
+                           <div class="form-body">
+                              <div class="row">
+                              <input name="flag" value="111" readonly hidden />
+                              <input type="text" required name="note" placeholder="Enter Your Note" class="form-control" style="width:100%">
+                              <input type="number" required name="quantity" placeholder="Enter Unit Quanity" max="3" class="form-control" style="width:100%">
+                              <input type="date" required name="dateTime" min="2022-08-27"  class="form-control" style="width:100%">
+                              <input type="number" required name="type" value="@item.BloodId" hidden class="form-control" style="width:100%">
+                              <button class="btn btn-sm btn-primary w-100">Save operation</button>
+                            </div>
+                           </div>
+                        </form>
+                    </div>
+                </div>
+                
+                 </div> 
+              </div> 
+         </div> 
+         </div> 
+        </div> 
+        </div> 
+       </div>
+</div>
+    
+     }
+
+  <div class="modal fade" id="staticBackdrop" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+    <div class="modal-dialog"> 
+        <div class="modal-content"> 
+            <div class="modal-body"> 
+                <div class="text-right"> 
+                    <svg xmlns="http://www.w3.org/2000/svg" data-dismiss="modal" width="16" height="16" fill="currentColor" class="bi bi-x-circle-fill" viewBox="0 0 16 16">
+  <path d="M16 8A8 8 0 1 1 0 8a8 8 0 0 1 16 0zM5.354 4.646a.5.5 0 1 0-.708.708L7.293 8l-2.647 2.646a.5.5 0 0 0 .708.708L8 8.707l2.646 2.647a.5.5 0 0 0 .708-.708L8.707 8l2.647-2.646a.5.5 0 0 0-.708-.708L8 7.293 5.354 4.646z"/>
+</svg>
+                </div>
+            <div class="tabs mt-3">
+                <ul class="nav nav-tabs" id="myTab" role="tablist"> 
+
+                           
+                                    </ul> 
+                       
+                         
+                                    <div class="tab-content" id="myTabContent"> 
+                                        <div class="tab-pane fade show active" id="visa" role="tabpanel" aria-labelledby="visa-tab">
+                                            <div class="mt-4 mx-4"> 
+                                                <div class="text-center"> 
+                                                    <h5>Login</h5> 
+                                                </div> 
+                  <form asp-action="Login" method="post">
+                     <div class="fields">
+          				<div class="row">
+          				<div class="col-md-12">
+				           <div class="form-group">
+				            <input type="text" class="form-control" name="email" placeholder="Your Email" required>
+				           </div>
+			            </div>
+
+                        <br>
+			              <div class="col-md-12">
+				            <div class="form-group">
+				              <input type="password" class="form-control" placeholder="Your password" name="password" required>
+				            </div>
+			              </div>
+			              <button class="btn btn-primary py-3" type="submit" style="margin-left:185px;">
+                              Login
+                          </button>
+		              </div>
+		            </div>
+                 </form>
+                 </div> 
+              </div> 
+         </div> 
+        
+         </div> 
+        </div> 
+        </div> 
+       </div>
+</div>
+     

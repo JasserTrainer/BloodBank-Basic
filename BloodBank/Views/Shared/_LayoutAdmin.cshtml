@@ -1,0 +1,101 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<!-- blog.html  21 Nov 2019 03:50:31 GMT -->
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+  <title>Admin Dashboard</title>
+  <!-- General CSS Files -->
+  <link rel="stylesheet" href="~/Dashassets/css/app.min.css">
+  <!-- Template CSS -->
+  <link rel="stylesheet" href="~/Dashassets/css/style.css">
+  <link rel="stylesheet" href="~/Dashassets/css/components.css">
+  <link rel="stylesheet" href="~/Dashassets/bundles/fullcalendar/fullcalendar.min.css">
+  <!-- Custom style CSS -->
+  <link rel="stylesheet" href="~/Dashassets/css/custom.css">
+  <link rel='shortcut icon' type='image/x-icon' href='~/Dashassets/img/favicon.ico' />
+</head>
+
+<body>
+  <div class="loader"></div>
+  <div id="app">
+    <div class="main-wrapper main-wrapper-1">
+      <div class="navbar-bg"></div>
+      <nav class="navbar navbar-expand-lg main-navbar sticky">
+        <div class="form-inline mr-auto">
+          <ul class="navbar-nav mr-3">
+            <li><a href="#" data-toggle="sidebar" class="nav-link nav-link-lg
+									collapse-btn"> <i data-feather="align-justify"></i></a></li>
+            <li><a href="#" class="nav-link nav-link-lg fullscreen-btn">
+                <i data-feather="maximize"></i>
+              </a></li>
+          </ul>
+        </div>
+      
+      </nav>
+      <div class="main-sidebar sidebar-style-2">
+        <aside id="sidebar-wrapper">
+          <div class="sidebar-brand">
+            <a asp-action="AdminDashboard"> <span
+                class="logo-name">Admin Account </span>
+            </a>
+          </div>
+          <ul class="sidebar-menu">
+
+
+             <li class="dropdown">
+              <a asp-action="AdminDashboard" class="nav-link"><i class="fas fa-users"></i><span>Users</span></a>
+            </li>
+
+             <li class="dropdown">
+                <a asp-action="GetOperationReports" asp-route-flag="0"  class="nav-link"><i class="fas fa-sort-numeric-up"></i><span>Donation Request</span></a>
+            </li>
+            
+            <li class="dropdown">
+                <a asp-action="GetOperationReports" asp-route-flag="100" class="nav-link"><i class="fas fa-sort-numeric-up"></i><span>Blood Request</span></a>
+            </li>
+
+            
+                  
+
+
+            <li class="dropdown">
+              <a asp-action="AdminDashboard" class="nav-link"><i class="fas fa-sign-out-alt"></i><span>Logout</span></a>
+            </li>
+           
+          </ul>
+        </aside>
+      </div>
+      <!-- Main Content -->
+      <div class="main-content">
+             @RenderBody()  
+      </div>
+    </div>
+  </div>
+      <div>
+      <footer class="main-footer">
+        <div class="footer-left">
+          <a href="templateshub.net">Templateshub</a>
+        </div>
+        <div class="footer-right">
+        </div>
+      </footer>
+    </div>
+  
+  <!-- General JS Scripts -->
+  <script src="~/Dashassets/js/app.min.js"></script>
+  <!-- JS Libraies -->
+  <!-- Page Specific JS File -->
+  <!-- Template JS File -->
+  <script src="~/Dashassets/js/scripts.js"></script>
+  <!-- Custom JS File -->
+  <script src="~/Dashassets/js/custom.js"></script>
+    <!-- JS Libraies -->
+  <script src="~/Dashassets/bundles/fullcalendar/fullcalendar.min.js"></script>
+  <!-- Page Specific JS File -->
+  <script src="~/Dashassets/js/page/calendar.js"></script>
+</body>
+<!-- blog.html  21 Nov 2019 03:50:52 GMT -->
+</html>
+
+
